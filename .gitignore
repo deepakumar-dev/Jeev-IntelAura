@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+data/
+.history/
+*.backup
+
+server/index.backup.js
