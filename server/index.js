@@ -113,7 +113,11 @@ const databasePath = path.join(
 );
 
 const db = createClient({
-  url: `file:${databasePath.replace(/\\/g, "/")}`
+  url: process.env.TURSO_DATABASE_URL ||
+    `file:${databasePath.replace(/\\/g, "/")}`,
+  ...(process.env.TURSO_AUTH_TOKEN
+    ? { authToken: process.env.TURSO_AUTH_TOKEN }
+    : {})
 });
 const withWriteTransaction = createWriteTransactionQueue();
 const processBillingEvent = createBillingEventProcessor({ db, withWriteTransaction });
