@@ -523,7 +523,10 @@ function createToken(user) {
 
 function authenticate(req, res, next) {
   try {
-    const token = req.signedCookies?.[COOKIE_NAME];
+    const authorization = req.get("Authorization") || "";
+    const bearerToken = authorization.match(/^Bearer\\s+(.+)$/i)?.[1]?.trim();
+    const cookieToken = req.signedCookies?.[COOKIE_NAME];
+    const token = bearerToken || cookieToken;
 
     if (!token) {
       return res.status(401).json({
@@ -540,9 +543,14 @@ function authenticate(req, res, next) {
     };
 
     next();
-
   } catch (error) {
-    res.clearCookie(COOKIE_NAME, cookieOptions);
+    // Only clear the browser cookie when cookie authentication failed.
+    const authorization = req.get("Authorization") || "";
+    const usedBearerToken = /^Bearer\\s+(.+)$/i.test(authorization);
+
+    if (!usedBearerToken) {
+      res.clearCookie(COOKIE_NAME, cookieOptions);
+    }
 
     return res.status(401).json({
       success: false,
@@ -1157,7 +1165,8 @@ app.post ("/api/auth/register",
       return res.status(201).json({
         success: true,
         message: "Account created successfully.",
-        user
+        user,
+        token
       });
 
     } catch (error) {
@@ -1235,7 +1244,8 @@ app.post(
       return res.json({
         success: true,
         message: "Login successful.",
-        user
+        user,
+        token
       });
 
     } catch (error) {
