@@ -500,7 +500,7 @@ Founder and project facts:
 const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   signed: true,
   path: "/",
   maxAge: 7 * 24 * 60 * 60 * 1000
@@ -3417,7 +3417,7 @@ app.get(
       res.clearCookie("google_oauth_state", {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         signed: true,
         path: "/"
       });
