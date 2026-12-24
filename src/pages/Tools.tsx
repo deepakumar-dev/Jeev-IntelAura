@@ -388,7 +388,7 @@ export default function Tools() {
   };
 
   return <div className="tool-marketplace">
-    <header className="tm-topbar"><Link to="/chat" className="tm-back"><ArrowLeft size={17}/> Back to Chat</Link><div className="tm-brand"><span className="tm-brand-mark"><Zap size={19}/></span><div><b>Jeev Space IntelAura</b><small>Universal Tool Ecosystem</small></div></div><span className="tm-secure"><ShieldCheck size={15}/> Permission-first</span></header>
+    <header className="tm-topbar"><Link to="/chat" className="tm-back"><ArrowLeft size={17}/> Back to Chat</Link><div className="tm-brand"><span className="tm-brand-mark"><Zap size={19}/></span><div><b>Jeev IntelAura</b><small>Universal Tool Ecosystem</small></div></div><span className="tm-secure"><ShieldCheck size={15}/> Permission-first</span></header>
     <main className="tm-main">
       <section className="tm-hero"><div><span className="tm-eyebrow">INTELAURA TOOL MARKETPLACE</span><h1>Connect your world.<br/><em>Extend your intelligence.</em></h1><p>Bring built-in capabilities, connected apps, your computer and custom MCP servers into one permission-aware workspace.</p></div><div className="tm-hero-orb"><Blocks size={54}/><i/><i/></div></section>
       <div className="tm-stats"><div><strong>{builtIns.filter(x=>x.state==="ready").length}</strong><span>Built-in tools ready</span></div><div><strong>{servers.length}</strong><span>Saved MCP servers</span></div><div><strong>{integrations.length}</strong><span>App integrations catalogued</span></div><div><strong>Per action</strong><span>Permission model</span></div></div>

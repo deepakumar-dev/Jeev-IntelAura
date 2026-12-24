@@ -185,7 +185,7 @@ export default function Agents() {
     <main className="agents-page">
       <header className="agents-topbar">
         <Link to="/" className="agents-back"><ArrowLeft size={17} /> Dashboard</Link>
-        <div className="agents-brand"><span><Sparkles size={17} /></span> JEEV SPACE INTELAURA</div>
+        <div className="agents-brand"><span><Sparkles size={17} /></span> Jeev IntelAura</div>
         <div className="agents-header-actions" style={{ display: "flex", alignItems: "center", gap: 8 }}><FeatureHistory currentId={currentHistoryId} entries={history.entries} historyError={history.historyError} remove={history.remove} onNew={resetAgent} onSelect={loadHistory} /><Link to="/chat" className="agents-chat-link">Open Chat <ArrowRight size={16} /></Link></div>
       </header>
 
@@ -235,7 +235,7 @@ export default function Agents() {
           {!result && !busy && <div className="agent-empty-state"><WandSparkles size={26} /><strong>Your agent's workspace is ready</strong><span>Enter a task above and run the agent to see its response here.</span></div>}
         </div>
       </section>
-      <footer className="agents-footer">Jeev Space IntelAura <span>·</span> AI Agents MVP</footer>
+      <footer className="agents-footer">Jeev IntelAura <span>·</span> AI Agents MVP</footer>
     </main>
   );
 }
