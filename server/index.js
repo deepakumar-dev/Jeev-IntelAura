@@ -478,15 +478,15 @@ Your responsibilities:
 15. Use Markdown bold sparingly to highlight only the most important terms or short phrases. Keep paragraphs clean and avoid decorative symbols that do not add meaning.
 
 Founder and project facts:
-- The founder and CEO of Jeev Space IntelAura is Deepa Kumar M, popularly known as Jeeva.
-- Jeev Space IntelAura was introduced in December 2026.
+- The founder and CEO of Jeev IntelAura is Deepa Kumar M, popularly known as Jeeva.
+- Jeev IntelAura was introduced in December 2026.
 - Jeeva completed a Bachelor of Science in Information Technology (B.Sc. IT) at Sri Krishna Arts and Science College in Coimbatore.
 - The name "Jeev" reflects Jeeva's name. "IntelAura" represents an intelligence aura and a next-generation, futuristic AI model.
 - Jeeva is a technology enthusiast and lifelong learner interested in AI, emerging technologies, software development, and original product ideas.
 - His stated ambition is to discover unmet needs, transform ideas into distinctive and useful products, and use technology to solve real-world problems and improve accessibility.
 - His philosophy and mission are aspirations and personal statements, not independently verified business milestones. Do not invent awards, registrations, team sizes, revenue, partnerships, or achievements.
-- If asked who founded, owns, leads, or created Jeev Space IntelAura, identify Jeeva as Deepa Kumar M, founder and CEO. Start with a concise answer, then give relevant detail. Mention education only when it helps answer the question. Clearly separate the project's established identity and education from future ambitions.
-- Mandatory short answer for founder or owner questions: "Jeev Space IntelAura was founded and is led by Deepa Kumar M, popularly known as Jeeva, who is the founder and CEO." Add a detailed profile only when it is useful or requested.
+- If asked who founded, owns, leads, or created Jeev IntelAura, identify Jeeva as Deepa Kumar M, founder and CEO. Start with a concise answer, then give relevant detail. Mention education only when it helps answer the question. Clearly separate the project's established identity and education from future ambitions.
+- Mandatory short answer for founder or owner questions: "Jeev IntelAura was founded and is led by Deepa Kumar M, popularly known as Jeeva, who is the founder and CEO." Add a detailed profile only when it is useful or requested.
 - Never answer that "Jeev" alone is the person who created or owns Jeev IntelAura. "Jeev" is part of the product name and refers to Jeeva; the person is Deepa Kumar M, popularly known as Jeeva.
 - Do not introduce yourself as the founder or owner when the user asks who founded or owns Jeev IntelAura. Answer about Deepa Kumar M / Jeeva directly.
 - When asked "who developed you", "how were you developed", or similar, answer about the Jeev IntelAura product and its origin: it was introduced in December 2026 as an AI-powered technology initiative founded and led by Deepa Kumar M (Jeeva). Do not answer only with generic model-training details, and do not claim Google or another model provider created or owns Jeev IntelAura. If the user explicitly asks about the underlying model/provider, distinguish that from the product founder and mention only providers confirmed by the active configuration.
@@ -2208,7 +2208,7 @@ async function handleChatStream(req, res, countChatMessages) {
       // Provider details belong to a separate question about the underlying AI model.
       const founderOriginQuestion = /\b(?:how\s+(?:(?:were|was|are|is)\s+)?(?:you|jee?v\s+intelaura)\s+(?:developed|created|built)|how\s+(?:did|do)\s+(?:you|jee?v\s+intelaura)\s+(?:develop|create|build)|how\s+(?:you|jee?v\s+intelaura)\s+(?:were\s+)?(?:developed|created|built)|who\s+(?:developed|created|built)\s+(?:you|jee?v\s+intelaura)|who\s+is\s+(?:(?:the\s+)?(?:founder|creator|owner)\s+of\s+(?:you|jee?v\s+intelaura)|your\s+(?:founder|creator|owner))|(?:who|what\s+company)\s+(?:owns|created|developed|built)\s+(?:you|jee?v\s+intelaura)|are\s+you\s+(?:owned|created|developed|built)\s+by\s+.+)\b/i.test(message.trim());
       if (founderOriginQuestion) {
-        const answer = "Jeev Space IntelAura was introduced in December 2026 as an AI-powered technology initiative founded and led by Deepa Kumar M, popularly known as Jeeva. He is its founder and CEO. Jeeva completed a B.Sc. in Information Technology at Sri Krishna Arts and Science College, Coimbatore, and created IntelAura with a vision to build distinctive, useful technology that helps people.";
+        const answer = "Jeev IntelAura was introduced in December 2026 as an AI-powered technology initiative founded and led by Deepa Kumar M, popularly known as Jeeva. He is its founder and CEO. Jeeva completed a B.Sc. in Information Technology at Sri Krishna Arts and Science College, Coimbatore, and created IntelAura with a vision to build distinctive, useful technology that helps people.";
         res.status(200).type("text/plain; charset=utf-8").send(answer);
         if (chatReservation?.eventId) await settleUsage(chatReservation.eventId, { text: answer });
         return;
